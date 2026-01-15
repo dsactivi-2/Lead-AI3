@@ -1,34 +1,16 @@
-import type React from "react"
 import type { Metadata } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
-import { Analytics } from "@vercel/analytics/next"
-import { Toaster } from "@/components/ui/toaster"
+import { Inter } from "next/font/google"
 import "./globals.css"
+import { ThemeProvider } from "@/components/theme-provider"
+import { Navigation } from "@/components/navigation"
+import { ThemeToggle } from "@/components/ui/theme-toggle"
+import { Toaster } from "@/components/ui/toaster"
 
-const _geist = Geist({ subsets: ["latin"] })
-const _geistMono = Geist_Mono({ subsets: ["latin"] })
+const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Lead Builder",
-  description: "AI-powered recruiting lead generation",
-  generator: "v0.app",
-  icons: {
-    icon: [
-      {
-        url: "/icon-light-32x32.png",
-        media: "(prefers-color-scheme: light)",
-      },
-      {
-        url: "/icon-dark-32x32.png",
-        media: "(prefers-color-scheme: dark)",
-      },
-      {
-        url: "/icon.svg",
-        type: "image/svg+xml",
-      },
-    ],
-    apple: "/apple-icon.png",
-  },
+  title: "Lead Builder + ATU Relocation",
+  description: "Lead Management und Wohnungssuche für ATU Fachkräfte",
 }
 
 export default function RootLayout({
@@ -37,11 +19,28 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
-      <body className={`font-sans antialiased`}>
-        {children}
-        <Toaster />
-        <Analytics />
+    <html lang="de" suppressHydrationWarning>
+      <body className={inter.className}>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          <div className="flex h-screen flex-col">
+            {/* Header with Navigation */}
+            <header className="flex items-center justify-between border-b px-4 py-2" data-testid="app_header">
+              <div className="flex items-center gap-4">
+                <h1 className="text-lg font-bold hidden md:block" data-testid="app_title">
+                  Lead Builder
+                </h1>
+                <Navigation />
+              </div>
+              <ThemeToggle />
+            </header>
+
+            {/* Main Content */}
+            <main className="flex-1 overflow-hidden" data-testid="app_main">
+              {children}
+            </main>
+          </div>
+          <Toaster />
+        </ThemeProvider>
       </body>
     </html>
   )
